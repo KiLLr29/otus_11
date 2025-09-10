@@ -1,0 +1,6 @@
+- pipeline.id: main
+  path.config: "/etc/logstash/conf.d/*.conf"
+  pipeline.workers: 2
+  pipeline.batch.size: 125
+  dead_letter_queue.enable: true
+  dead_letter_queue.max_bytes: 1073741824 # 1GB

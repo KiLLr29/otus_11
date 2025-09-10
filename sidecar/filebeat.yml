@@ -1,0 +1,59 @@
+################### Filebeat Configuration #############################
+
+# === General ===
+filebeat.config.modules:
+  path: /etc/filebeat/modules.d/*.yml
+  reload.enabled: false
+
+setup.template.settings:
+  index.number_of_shards: 1
+
+filebeat.modules:
+
+filebeat.inputs:
+  # === Nginx access.log — парсим в JSON через grok ===
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/*access.log
+    fields:
+      log_type: nginx-access
+    fields_under_root: true
+
+  # === Nginx error.log — отправляем как есть ===
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/*error.log
+    fields:
+      log_type: nginx-error
+    fields_under_root: true
+
+  # === MySQL logs — как есть ===
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/mysql/*.log
+    fields:
+      log_type: mysql
+    fields_under_root: true
+
+  # === PHP-FPM logs — как есть ===
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/php-fpm/*.log
+    fields:
+      log_type: php-fpm
+    fields_under_root: true
+
+# === Output: logstash ===
+output.logstash:
+  hosts: [192.168.66.0:5044]
+  ssl.enabled: false 
+
+logging.level: info
+queue.mem:
+  events: 4096
+  flush.min_events: 2048
+  flush.timeout: 5s

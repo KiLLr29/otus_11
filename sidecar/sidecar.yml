@@ -1,0 +1,18 @@
+# sidecar.yml
+server_url: http://192.168.66.0:9000/api
+server_api_token: 1u81ib1qg7dtrc2dloip7sf4me674fq6omf40an9c6207pfool32
+node_id: otus-2
+node_name: otus-2
+update_interval: 10
+list_log_files:
+  - /var/log/nginx/
+  - /var/log/php-fpm/
+  - /var/log/mysql/ 
+cache_path: /sidecar/data
+log_path: /sidecar/data
+log_rotation_keep_files: 10
+log_rotation_max_megabytes: 100
+collector_configuration_directory: /sidecar/generate
+collector_binaries_accesslist:
+  - /opt/fluent-bit/bin/fluent-bit
+  - /usr/lib/graylog-sidecar/filebeat
